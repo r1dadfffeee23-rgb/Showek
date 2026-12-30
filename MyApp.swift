@@ -126,7 +126,7 @@ struct VoxelSceneView: UIViewRepresentable {
         scene.background.contents = UIColor(red: 0.08, green: 0.09, blue: 0.12, alpha: 1)
         let cameraNode = SCNNode()
         let camera = SCNCamera()
-        camera.orthographic = true
+        camera.usesOrthographicProjection = true
         camera.orthographicScale = 7
         cameraNode.camera = camera
         cameraNode.position = SCNVector3(6, 6, 8)
@@ -175,7 +175,7 @@ struct VoxelSceneView: UIViewRepresentable {
     }
 }
 
-struct ContentView: View {
+struct ShowekContentView: View {
     @StateObject private var model = VoxelEditorModel()
 
     var body: some View {
@@ -213,6 +213,15 @@ struct ContentView: View {
             .padding()
             .navigationTitle("Showek")
             .navigationBarTitleDisplayMode(.inline)
+        }
+    }
+}
+
+@main
+struct MyApp: App {
+    var body: some Scene {
+        WindowGroup {
+            ShowekContentView()
         }
     }
 }
